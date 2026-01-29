@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu de Pizzas Artesanais | Casa Falaguasta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --red-brand: #cd2d37;
+            --green-brand: #00564d;
+            --green-darker: #004239;
+            --gold-brand: #d0af3e;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcfcfc;
+            color: #333;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .font-bebas {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: normal;
+        }
+
+        /* Padrão Quadriculado Verde */
+        .checkered-pattern {
+            background-color: var(--green-brand);
+            background-image: 
+                linear-gradient(45deg, var(--green-darker) 25%, transparent 25%), 
+                linear-gradient(-45deg, var(--green-darker) 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, var(--green-darker) 75%), 
+                linear-gradient(-45deg, transparent 75%, var(--green-darker) 75%);
+            background-size: 24px 24px;
+            background-position: 0 0, 0 12px, 12px -12px, -12px 0px;
+        }
+
+        .divider-checkered {
+            height: 10px;
+            background-image: linear-gradient(90deg, var(--red-brand) 50%, transparent 50%),
+                              linear-gradient(90deg, transparent 50%, var(--green-brand) 50%);
+            background-size: 24px 100%;
+        }
+
+        /* Card e Animações */
+        .pizza-card {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            border-bottom: 1px solid #f2f2f2;
+        }
+
+        .pizza-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .pizza-card:hover {
+            border-bottom: 1px solid var(--gold-brand);
+        }
+
+        .pizza-title-box {
+            background-color: var(--red-brand);
+            color: white;
+            padding: 4px 12px;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .pizza-card:hover .pizza-title-box {
+            transform: skewX(-5deg);
+        }
+
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(15px);
+            background-color: rgba(255, 255, 255, 0.92);
+            transition: all 0.3s ease;
+        }
+
+        .veg-tag {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            font-size: 0.6rem;
+            padding: 2px 6px;
+            border-radius: 3px;
+            text-transform: uppercase;
+            font-weight: 800;
+            height: fit-content;
+        }
+
+        .new-tag {
+            background-color: #fff3e0;
+            color: #ef6c00;
+            font-size: 0.6rem;
+            padding: 2px 6px;
+            border-radius: 3px;
+            text-transform: uppercase;
+            font-weight: 800;
+            height: fit-content;
+        }
+
+        /* Banner de imagem */
+        .image-banner {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.15);
+            background-color: #111;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 0.8s ease;
+        }
+
+        .image-banner.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .image-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 35%;
+            transition: transform 1.5s ease;
+        }
+
+        .image-banner:hover img {
+            transform: scale(1.05);
+        }
+
+        @media (min-width: 768px) {
+            .image-banner {
+                height: 520px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header - Estreito e Impactante -->
+    <header class="checkered-pattern py-3 md:py-4 px-6 text-center relative border-b-2 border-white/5">
+        <div class="relative z-10">
+            <img src="https://casafalaguasta.wordpress.com/wp-content/uploads/2026/01/logo-casa-falaguasta_branco.png" 
+                 alt="Logótipo Casa Falaguasta" 
+                 class="w-full max-w-[340px] md:max-w-[580px] h-auto mx-auto drop-shadow-2xl">
+        </div>
+    </header>
+
+    <div class="divider-checkered"></div>
+
+    <!-- Navegação Sticky -->
+    <nav class="sticky-header border-b border-gray-100 shadow-sm">
+        <div class="max-w-5xl mx-auto flex justify-center space-x-12 md:space-x-24 py-4 font-bebas text-xl md:text-2xl">
+            <a href="#salgadas" class="text-brand-green hover:text-brand-red transition-all">Pizzas Salgadas</a>
+            <a href="#doces" class="text-brand-green hover:text-brand-red transition-all">Pizzas Doces</a>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-6 py-12 md:py-20">
+        
+        <!-- Seção: Salgadas -->
+        <section id="salgadas" class="mb-32">
+            <div class="image-banner animate-on-scroll">
+                <img src="https://casafalaguasta.wordpress.com/wp-content/uploads/2026/01/primo-pedro-e28094-costela-com-catupiry-18.jpg" 
+                     alt="Pizzas Salgadas">
+            </div>
+
+            <div class="flex items-center mb-12">
+                <h2 class="font-bebas text-4xl md:text-5xl text-brand-green mr-8 uppercase tracking-wider">Pizzas Salgadas</h2>
+                <div class="flex-grow h-[1px] bg-brand-gold opacity-30"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12" id="menu-salgadas">
+                <!-- Conteúdo via JS -->
+            </div>
+        </section>
+
+        <!-- Seção: Doces -->
+        <section id="doces" class="mb-12">
+            <div class="image-banner animate-on-scroll">
+                <img src="https://casafalaguasta.wordpress.com/wp-content/uploads/2026/01/vo-laura-e28094-chocolate-branco-com-uva-verde-1.jpg" 
+                     alt="Pizzas Doces">
+            </div>
+
+            <div class="flex items-center mb-12">
+                <h2 class="font-bebas text-4xl md:text-5xl text-brand-red mr-8 uppercase tracking-wider">Pizzas Doces</h2>
+                <div class="flex-grow h-[1px] bg-brand-gold opacity-30"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12" id="menu-doces">
+                <!-- Conteúdo via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé Estreito -->
+    <footer class="bg-[#00564d] text-white pt-8 pb-6 px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center border-b border-white/10 pb-8 mb-6">
+                
+                <!-- Redes Sociais -->
+                <div class="flex flex-col items-center md:items-start space-y-3">
+                    <h4 class="font-bebas text-xl text-[#d0af3e] uppercase tracking-widest">Siga-nos</h4>
+                    <a href="https://www.instagram.com/casafalaguasta" target="_blank" class="group flex items-center gap-3 text-sm text-white/90 hover:text-white transition-colors">
+                        <span class="p-2 border border-white/20 rounded-full group-hover:bg-[#cd2d37] group-hover:border-[#cd2d37] transition-all">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </span>
+                        <span class="font-semibold">@casafalaguasta</span>
+                    </a>
+                </div>
+
+                <!-- Logótipo Central -->
+                <div class="flex justify-center order-first md:order-none">
+                    <img src="https://casafalaguasta.wordpress.com/wp-content/uploads/2026/01/logo-casa-falaguasta_branco.png" 
+                         class="w-32 md:w-44 opacity-100 drop-shadow-lg">
+                </div>
+
+                <!-- Contacto -->
+                <div class="flex flex-col items-center md:items-end space-y-3">
+                    <h4 class="font-bebas text-xl text-[#d0af3e] uppercase tracking-widest">Fale Connosco</h4>
+                    <div class="flex flex-col items-center md:items-end space-y-2 text-sm font-medium">
+                        <a href="tel:16993868077" class="hover:text-[#d0af3e] flex items-center gap-2 transition-colors">
+                            (16) 9938 68077 <i data-lucide="phone" class="w-4 h-4 text-[#d0af3e]"></i>
+                        </a>
+                        <a href="mailto:contato@falaguasta.com.br" class="hover:text-[#d0af3e] flex items-center gap-2 lowercase italic transition-colors">
+                            contato@falaguasta.com.br <i data-lucide="mail" class="w-4 h-4 text-[#d0af3e]"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Créditos Finais -->
+            <div class="text-center">
+                <p class="text-[9px] text-white/40 uppercase tracking-[0.4em] font-medium">
+                    Experiência Italiana • Ribeirão Preto/SP • Qualidade Superior
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        const salgadas = [
+            { nome: "Prima Patrícia - Atum", desc: "Atum, mozzarella, cebola roxa, toque de óleo di oliva, molho pomodori pelati italiano e orégano." },
+            { nome: "Primo Luizinho - Filetto Catupiry", desc: "Filet mignon, catupiry, mozzarella, toque de óleo di oliva, molho pomodori pelati italiano e orégano." },
+            { nome: "Tia Aurora - Carbonara", desc: "Mozzarella, ovos, queijo parmesão, bacon crispy, toque de óleo di oliva, molho pomodori pelati italiano e orégano." },
+            { nome: "Tio Vavá — Rúcula com Tomate Seco", veg: true, desc: "Mozzarella, rúcula com tomate seco, toque de ólio di oliva, molho pomodori pelati italiano e orégano." },
+            { nome: "Prima Adriana - Margherita", veg: true, desc: "Mozzarella, manjericão fresco, toque de óleo di oliva, molho pomodori pelati italiano e orégano." },
+            { nome: "Seu Lúcio - Portuguesa", desc: "Mozzarella, presunto, ovo cozido, palmito, ervilhas frescas, cebola roxa, bacon crispy, toque de óleo di oliva e molho pomodori pelati." },
+            { nome: "Primo Evandro - Filetto Quatro Queijos", desc: "Filet mignon, mozzarella, gorgonzola, parmesão, provolone, toque de óleo di oliva e molho pomodori pelati." },
+            { nome: "Primo Leandro - Mozzarella", veg: true, desc: "Mozzarella, fatias de tomate, toque de óleo di oliva, molho pomodori pelati italiano e orégano." },
+            { nome: "Tio Moacir - Milho com Catupiry", veg: true, desc: "Milho, catupiry, toque de óleo di oliva, molho pomodori pelati italiano e orégano." },
+            { nome: "Tio Francisco - Caprese", veg: true, desc: "Mozzarella de búfala com tomate seco, molho pesto, toque de óleo di oliva e molho pomodori pelati." },
+            { nome: "Prima Ivanilce - Aliche", desc: "Mozzarella, rodelas tomate, aliche, toque de óleo di oliva, molho pomodori pelati italiano e orégano." },
+            { nome: "Prima Ginevra - Palmito com Catupiry", veg: true, desc: "Mozzarella, palmito, catupiry, toque de óleo di oliva, molho pomodori pelati italiano e orégano." },
+            { nome: "Seu Vitorino - Lombo Canadense", desc: "Mozzarella, lombo, catupiry, toque de óleo di oliva, molho pomodori pelati italiano e orégano." },
+            { nome: "Prima Solange - Brócolis com Bacon", desc: "Mozzarella, brócolis, catupiry, bacon crispy, toque de óleo di oliva e molho pomodori pelati." },
+            { nome: "Prima Karina - Mix de Cogumelos", veg: true, desc: "Mozzarella, cogumelos (shimeji, shitake e paris) refogados na manteiga, alho e shoyu, toque de óleo di oliva e molho pomodori pelati." },
+            { nome: "Tia Carminha - Toscana", desc: "Mozzarella, calabresa, catupiry, bacon crispy, toque de óleo di oliva, molho pomodori pelati italiano e orégano." },
+            { nome: "Prima Angélica - Alho Poró", veg: true, desc: "Cream cheese, alho poró puxado na manteiga, toque de óleo di oliva e molho pomodori pelati." },
+            { nome: "V6 Brasília - Granna Padano", veg: true, desc: "Queijo granna padano com toque de azeite trufado sobre nosso molho pomodori pelati italiano." },
+            { nome: "Tia Eliza - Carne Seca com Catupiry", desc: "Mozzarella, carne seca refogada no azeite, catupiry, pimenta biquinho, toque de óleo di oliva e molho pomodori pelati." },
+            { nome: "Tio Tinica - Milho Quatro Queijos", veg: true, desc: "Milho, mozzarella, catupiry, gorgonzola, provolone, toque de óleo di oliva e molho pomodori pelati." },
+            { nome: "Primo Pedro - Costela com Catupiry", desc: "Costela, catupiry, bacon crispy, tomate cereja, toque de óleo di oliva e molho pomodori pelati." },
+            { nome: "Prima Ana Luiza - Calabresa Paulistana", novo: true, desc: "Calabresa fatiada, cebola roxa, toque de óleo di oliva sobre molho pomodori pelati (sem mozzarella)." },
+            { nome: "Pizza do Chefe - Cupim com Queijo", desc: "Mozzarella, cupim desfiado, tomate cereja, toque de limão e óleo di oliva sobre molho pomodori pelati." },
+            { nome: "Primo Evandro - Frango Cream Cheese", desc: "Frango, cream cheese, milho, tomate, toque de óleo di oliva e molho pomodori pelati." },
+            { nome: "Primo Luizinho - Dois Queijos", veg: true, desc: "Mozzarella, molho de tomate, tomate salada, catupiry e toque de óleo di oliva." },
+            { nome: "Tia Mariana - Atum Cream Cheese", desc: "Atum, cream cheese, tomate cereja, toque de óleo di oliva e molho pomodori pelati." },
+            { nome: "Primo Rogério - Lombo Cream Cheese", desc: "Cream cheese, lombinho canadense, alho poró, molho de tomate e toque de óleo di oliva." },
+            { nome: "Primo Robson - Bacon Crispy", desc: "Mozzarella, bacon crispy, alho frito, molho de tomate e toque de óleo di oliva." },
+            { nome: "Tio Vava - Paulista", desc: "Mozzarella, presunto, ovo, cebola roxa, ervilha, molho de tomate e toque de óleo di oliva." },
+            { nome: "Primo Wagner - Carne Seca Cream Cheese", desc: "Carne seca, bacon crispy, cream cheese, molho de tomate e toque de óleo di oliva." },
+            { nome: "Tio Léo - Quatro Queijos Bacon", desc: "Bacon crispy, catupiry, mozzarella, gorgonzola, provolone, molho de tomate e toque de óleo di oliva." },
+            { nome: "Vóvo Josias - Pepperoni Cream Cheese", desc: "Pepperoni, cream cheese, toque de óleo di oliva e molho pomodori pelati." },
+            { nome: "Kids — Presunto e Queijo", desc: "Mozzarella, presunto, toque de ólio di oliva sobre molho pomodori pelati italiano e orégano." },
+            { nome: "Tio Gabriel — Camarão", desc: "Mozzarella, camarão, Catupiry, tomate cereja, toque de ólio di oliva sobre molho pomodori pelati." },
+            { nome: "Primo Roberto - Frango Catupiry", desc: "Mozzarella, frango desfiado, catupiry, bacon crispy, toque de óleo di oliva e molho pomodori pelati." },
+            { nome: "Vovô Vavá - Quatro Queijos", veg: true, desc: "Mozzarella, catupiry, gorgonzola, provolone, toque de óleo di oliva sobre molho pomodori pelati." },
+            { nome: "Tio Waldemar - Pepperoni", desc: "Mozzarella, pepperoni, toque de óleo di oliva sobre molho pomodori pelati italiano e orégano." },
+            { nome: "Tia Nilce - Calabresa Catupiry", desc: "Mozzarella, calabresa fatiada, catupiry, cebola roxa, toque de óleo di oliva e molho pomodori pelati." },
+            { nome: "Seu Victório - Abobrinha", veg: true, desc: "Mozzarella, abobrinha italiana cozida, tomate cereja, toque de óleo di oliva sobre molho pomodori pelati." }
+        ];
+
+        const doces = [
+            { nome: "Vó Laura - Chocolate Branco / Uva", desc: "Creme de leite, chocolate branco, uva verde sem semente e leite ninho sobre massa artesanal." },
+            { nome: "Pizza de Confete - Chocolate", desc: "Creme de leite, chocolate ao leite e confete sobre massa artesanal rústica." },
+            { nome: "Prima Bruna - Casadinho", desc: "Creme de leite, chocolate ao leite e chocolate branco sobre massa artesanal rústica." },
+            { nome: "Madrinha Lisandra - Abacaxi", desc: "Abacaxi, chocolate branco, açúcar e canela sobre massa artesanal rústica." },
+            { nome: "Prima Angela - Banana com Canela", desc: "Banana, açúcar e canela finalizada com mel sobre massa artesanal rústica." },
+            { nome: "Prima Camila - Chocolate / Paçoca", desc: "Creme de leite, paçoca e chocolate ao leite sobre massa artesanal rústica." },
+            { nome: "Bebê Matteo - Chocolate / Morango", desc: "Creme de leite, chocolate ao leite, morangos frescos e leite ninho sobre massa artesanal." }
+        ];
+
+        function createCard(item) {
+            return `
+                <div class="pizza-card pb-6 animate-on-scroll">
+                    <div class="flex flex-col mb-1.5">
+                        <div class="flex items-start flex-wrap gap-2 mb-2">
+                            <div class="pizza-title-box">
+                                <h3 class="font-bebas text-2xl md:text-3xl leading-none pt-1 uppercase">${item.nome}</h3>
+                            </div>
+                            <div class="flex gap-1 mt-1">
+                                ${item.veg ? '<span class="veg-tag">VEG</span>' : ''}
+                                ${item.novo ? '<span class="new-tag">NOVO</span>' : ''}
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-[13px] md:text-[14px] text-gray-500 font-light leading-relaxed max-w-lg">
+                        ${item.desc}
+                    </p>
+                </div>
+            `;
+        }
+
+        const salgadasGrid = document.getElementById('menu-salgadas');
+        const docesGrid = document.getElementById('menu-doces');
+        
+        salgadasGrid.innerHTML = salgadas.map(createCard).join('');
+        docesGrid.innerHTML = doces.map(createCard).join('');
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll, .image-banner').forEach(el => {
+            observer.observe(el);
+        });
+
+    </script>
+</body>
+</html>
